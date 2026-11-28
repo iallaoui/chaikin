@@ -48,7 +48,7 @@ pub fn handle_mouse_input(points: &mut Vec<Point>, animation_running: bool) {
 
         apply_pointer_input(
             PointerButton::Left,
-            position,
+            Point::new(x, y),
             points,
             animation_running,
         );
