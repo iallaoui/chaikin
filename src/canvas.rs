@@ -19,3 +19,24 @@ pub fn window_conf() -> Conf {
         ..Default::default()
     }
 }
+
+// Add a new point to the list.
+pub fn add_control_point(points: &mut Vec<Point>, position: Point) {
+    points.push(position);
+}
+
+// Accept only left clicks when animation is stopped.
+pub fn apply_pointer_input(
+    button: PointerButton,
+    position: Point,
+    points: &mut Vec<Point>,
+    animation_running: bool,
+) -> bool {
+    if button != PointerButton::Left || animation_running {
+        return false;
+    }
+
+    add_control_point(points, position);
+    true
+}
+
