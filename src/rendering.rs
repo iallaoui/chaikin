@@ -13,4 +13,16 @@ pub fn curve_segments(points: &[Point]) -> Vec<(Point, Point)> {
         .map(|pair| (pair[0], pair[1]))
         .collect()
 }
+// Draw a circle for every control point.
+pub fn draw_control_points(points: &[Point]) {
+    for point in points {
+        draw_circle(
+            point.x,
+            point.y,
+            CONTROL_POINT_RADIUS,
+            RED,
+        );
+    }
+}
+
 
