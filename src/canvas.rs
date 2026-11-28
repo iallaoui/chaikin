@@ -39,4 +39,18 @@ pub fn apply_pointer_input(
     add_control_point(points, position);
     true
 }
+// Read mouse input from Macroquad.
+pub fn handle_mouse_input(points: &mut Vec<Point>, animation_running: bool) {
+    if is_mouse_button_pressed(MouseButton::Left) {
+        let (x, y) = mouse_position();
 
+        let position = Point { x, y };
+
+        apply_pointer_input(
+            PointerButton::Left,
+            position,
+            points,
+            animation_running,
+        );
+    }
+}
