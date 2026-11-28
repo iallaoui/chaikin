@@ -24,5 +24,36 @@ pub fn draw_control_points(points: &[Point]) {
         );
     }
 }
+// Draw the curve between points.
+pub fn draw_curve(points: &[Point]) {
+    if points.len() == 1 {
+        draw_circle(
+            points[0].x,
+            points[0].y,
+            CONTROL_POINT_RADIUS,
+            WHITE,
+        );
+        return;
+    }
+
+    for (start, end) in curve_segments(points) {
+        draw_line(
+            start.x,
+            start.y,
+            end.x,
+            end.y,
+            2.0,
+            WHITE,
+        );
+    }
+}
+
+// Clear the screen and draw a new frame.
+pub fn render_frame(control_points: &[Point], curve_points: &[Point]) {
+    clear_background(BLACK);
+
+    draw_curve(curve_points);
+    draw_control_points(control_points);
+}
 
 
