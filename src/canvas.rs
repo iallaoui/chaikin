@@ -44,13 +44,13 @@ pub fn handle_mouse_input(points: &mut Vec<Point>, animation_running: bool) {
     if is_mouse_button_pressed(MouseButton::Left) {
         let (x, y) = mouse_position();
 
-        let position = Point { x, y };
+       let position = Point { x, y };
 
-        apply_pointer_input(
-            PointerButton::Left,
-            Point::new(x, y),
-            points,
-            animation_running,
-        );
+apply_pointer_input(
+    PointerButton::Left,
+    position,
+    points,
+    animation_running,
+);
     }
 }
